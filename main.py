@@ -8,7 +8,7 @@ sys.path.append(str(Path(__file__).parent))
 
 from src.ml.config.config import Config
 from src.ml.document_ingestion.document_processor import DocumentProcessor
-from src.ml.vectorstore.vectorstore import VectorStore
+from src.ml.Vectorstore.vectorstore import VectorStore
 from src.ml.graph_builder.graph_builder import GraphBuilder
 
 class AgenticRAG:
@@ -24,7 +24,7 @@ class AgenticRAG:
         print("🚀 Initializing Stock Market and Mutual Fund Agentic RAG System...")
         
         # Use default URLs if none provided
-        self.urls = urls or Config.DEFAULT_URLS
+        self.urls = urls or Config.DEFAULT_DOC_URL
         
         # Initialize components
         self.llm = Config.get_llm()
@@ -49,11 +49,11 @@ class AgenticRAG:
     def _setup_vectorstore(self):
         """Setup vector store with processed documents"""
         print(f"📄 Processing {len(self.urls)} URLs...")
-        documents = self.doc_processor.process_urls(self.urls)
+        documents = self.doc_processor.process_url(self.urls)
         print(f"📊 Created {len(documents)} document chunks")
         
         print("🔍 Creating vector store...")
-        self.vector_store.create_vectorstore(documents)
+        self.vector_store.create_retriever(documents)
     
     def ask(self, question: str) -> str:
         """
